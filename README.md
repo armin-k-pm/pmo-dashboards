@@ -1,80 +1,45 @@
 # PMO Dashboards (Excel)
 
-Three Excel workbooks for project status, RAID tracking and resource/action management. Formulas + conditional formatting are wired up so you can drop them in and start filling them on day one.
+Three Excel workbooks for running a project week by week: status, risks, actions and capacity.
 
-Not fancy. Excel is what sponsors actually open — these are built around that fact, not against it.
+**Deutsch:** Drei Excel-Dateien für Statusbericht, Risikoliste sowie Maßnahmen und Auslastung. Die Dateien sind auf Englisch, alle Beispieldaten sind erfunden.
 
-> ⚠️ If you'd asked me 3 years ago I would have built these in Power BI. Honest lesson learned: 90% of sponsors won't open a PBIX. They will open an .xlsx attachment.
+![Status dashboard](preview/status-dashboard.png)
 
----
+## The files
 
-## Files
+| File | Question it answers | Sheets |
+|---|---|---|
+| [project-status-dashboard.xlsx](project-status-dashboard.xlsx) | Where does the project stand, and what does the sponsor have to decide? | Dashboard, Milestones, KPI History |
+| [raid-tracker.xlsx](raid-tracker.xlsx) | Which risks, assumptions, issues and decisions are open? | RAID Log, Summary |
+| [resource-action-tracker.xlsx](resource-action-tracker.xlsx) | Who owes what by when, and who is overloaded? | Actions, Resource Capacity |
 
-### 📊 `project-status-dashboard.xlsx`
+Each workbook has its own sample data, so the figures do not add up across files.
 
-Three sheets — a one-page status view + the underlying registers.
+## What is calculated
 
-| Sheet | What's in it |
-|---|---|
-| **Dashboard** | Overall RAG, week-over-week KPI table (Schedule, Cost, Scope, Risk, Quality), top milestones, current exceptions. |
-| **Milestones** | Register with baseline date, forecast date, variance (days), owner, status. Auto-coloured. |
-| **KPI History** | 8-week trend (SPI / CPI / Risk score) with embedded line chart. |
+- **Milestones:** variance in days between baseline and forecast. One to five days turn amber, more than five turn red.
+- **RAID Log:** score = probability × impact. From 15 red, from 10 amber, below that green.
+- **Summary:** open and closed items per type, and the number of items at 15 or above.
+- **Resource Capacity:** allocated days divided by 20 working days. From 85 % amber, above 100 % red.
 
-**Uses:** week-on-week sponsor pack · Steering Committee pre-read · monthly review evidence.
+The Dashboard sheet is filled in by hand. The rating is a judgement by the project manager and should not come from a formula alone.
 
-### 🟢🟡🔴 `raid-tracker.xlsx`
+![RAID log](preview/raid-log.png)
 
-One register for Risks, Assumptions, Issues and Decisions — the four logs that usually live as four scattered docs.
+## How to use them
 
-| Sheet | What's in it |
-|---|---|
-| **RAID Log** | 10 sample rows, type column, owner, due date, probability × impact = score (formula), status, mitigation. Conditional formatting on score (RED ≥15, AMBER 10–14, GREEN <10) and on status. |
-| **Summary** | COUNTIFS-driven count of Open / Closed / Total per type. Updates as you edit the log. |
+1. Save a copy and replace the sample rows.
+2. Adjust the thresholds to your project. They are sample values.
+3. Add new columns on the right, so the formulas keep their references.
 
-**Uses:** weekly RAID review · audit evidence · onboarding new PM to a running project.
+The files open in Excel 2016 or later and in LibreOffice Calc.
 
-### 👥 `resource-action-tracker.xlsx`
+The capacity view is a rough signal for planning talks. It does not replace time recording and says nothing about performance.
 
-Combined action tracker + a lightweight resource capacity view. The two are deliberately in the same file — actions that overrun usually expose resource problems, and looking at them together saves opening two files.
+## Related
 
-- **Actions sheet** — 10 sample actions with priority + status + due-date conditional formatting
-- **Resource Capacity** — 4-week forward view per person, utilisation % (total ÷ 20 days × 8h). RED if >100%, AMBER 85–100%, GREEN <85%
+- [pmo-playbooks](https://github.com/armin-k-pm/pmo-playbooks): the matching templates as text
+- [project-operating-rhythm](https://github.com/armin-k-pm/project-operating-rhythm): a fictional project week that uses both
 
-> Honest caveat: the utilisation calc is intentionally crude. It's a *signal*, not a forecast. Don't show this to HR.
-
-**Uses:** weekly action review · resource sanity-check before SteerCo · early signal of overload before it becomes a complaint.
-
----
-
-## How to use
-
-Open in **Excel 2016+** or **LibreOffice Calc** — both render the conditional formatting and chart correctly.
-
-1. Save a copy named after your project: `project-status-dashboard-projectX.xlsx`
-2. Replace the sample rows — the formulas and formatting follow automatically
-3. Don't add columns to the middle — the COUNTIFS / SUMIFS references will shift. Add at the end if needed.
-
----
-
-## Why Excel, not Power BI?
-
-Most sponsors and SteerCo members open the file once and look at it for 90 seconds. Excel is universally readable, easy to email, easy to print as evidence. Power BI is excellent for monthly programme-level reporting — but for a single project's weekly cadence, Excel is the right tool.
-
-If you do need Power BI: the **KPI History** sheet exports cleanly as a CSV source for a PBIX file.
-
----
-
-## Companion repos
-
-- 📋 **[pmo-playbooks](https://github.com/armin-k-pm/pmo-playbooks)** — Markdown templates these dashboards reference (RAID, status report, decision brief, etc.)
-- 🔁 **[project-operating-rhythm](https://github.com/armin-k-pm/project-operating-rhythm)** — Worked example showing how these dashboards plug into a weekly PMO rhythm
-
----
-
-## License
-
-[MIT](LICENSE) — fork, adapt, use commercially. Attribution appreciated but not required.
-
----
-
-<sub>Part of [github.com/armin-k-pm](https://github.com/armin-k-pm) · Maintained by Armin K · PMP® · MSc Project Management</sub>
+Armin K, PMP® · [MIT licence](LICENSE)
